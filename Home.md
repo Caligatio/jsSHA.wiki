@@ -15,33 +15,6 @@ hash.getHash("HEX")
 // For variable-length hashes (SHAKE, CSHAKE, and KMAC), you must specify the output length, in bits:
 // hash.getHash("HEX", { outputLen: 256 })
 ```
-#### Option Type
-The new API options are built on a new "basic" type, called `GenericInputType`, that encompasses an input value:
-```typescript
-type GenericInputType =
-  | {
-      value: string;
-      format: "TEXT";
-      encoding?: "UTF8" | "UTF16LE" | "UTF16BE";
-    }
-  | {
-      value: string;
-      format: "B64" | "HEX" | "BYTES";
-    }
-  | {
-      value: ArrayBuffer;
-      format: "ARRAYBUFFER";
-    }
-  | {
-      value: Uint8Array;
-      format: "UINT8ARRAY";
-    };
-```
-In human speak:
-* For "TEXT" string-type inputs, you *must* specify `value` which is a string, you *must* specify a `format` with the literal string "TEXT", and you *may* specify `encoding` which must be one of the literal strings "UTF8", "UTF16LE", or "UTF16BE".  If `encoding` is omitted, it defaults to "UTF8".
-* For "B64", "HEX", and "BYTES" string-type inputs, you *must* specify both `value` which is a string and a `format` which must be one of the literal strings "B64", "HEX", or "BYTES".
-* For ArrayBuffer inputs, you *must* specify both `value` which is an `ArrayBuffer` and a `format` which must be the literal string "ARRAYBUFFER".
-* For Uint8Array inputs, you *must* specify both `value` which is an `Uint8Array` and a `format` which must be the literal string "UINT8ARRAY".
 
 ### Constructor
 The constructor is most easily understood if you group jsSHA into four families that depend on the usage: normal hashing, HMAC, CSHAKE, and KMAC.  These all use a bag-of-options argument, `option`, that uses a "basic" input type for many of its key/value pairs.
