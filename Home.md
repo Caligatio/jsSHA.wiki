@@ -12,12 +12,12 @@ hash.update("Stuff to hash")
 // The first argument can be one of "HEX" | "B64" | "BYTES" | "ARRAYBUFFER" | "UINT8ARRAY".
 // This can also be called multiple times
 hash.getHash("HEX")
-// For variable-length hashes (SHAKE, CSHAKE, and KMAC), you must specify the output length, in bits:
+// For variable-length hashes (SHAKE, cSHAKE, and KMAC), you must specify the output length, in bits:
 // hash.getHash("HEX", { outputLen: 256 })
 ```
 
 ### Constructor
-The constructor is most easily understood if you group jsSHA into four families that depend on the usage: normal hashing, HMAC, CSHAKE, and KMAC.  These all use a bag-of-options argument, `option`, that uses a "basic" input type for many of its key/value pairs.
+The constructor is most easily understood if you group jsSHA into four families that depend on the usage: normal hashing, HMAC, cSHAKE, and KMAC.  These all use a bag-of-options argument, `option`, that uses a "basic" input type for many of its key/value pairs.
 
 #### Option Type
 The new API options are built on a new "basic" type, called `GenericInputType`, that encompasses an input value:
@@ -62,7 +62,7 @@ const hash = new jsSHA(
   inputFormat: "B64" | "HEX" | "BYTES" | "ARRAYBUFFER" | "UINT8ARRAY");
 );
 ```
-The only difference between the two is the omission of the `options` argument which, as it only contains key/values relevant for parsing "TEXT" inputs, isn't needed for non-"TEXT" inputs.  `variant` specifies the desired algorithm to use and `inputFormat` influences how future `.update()` calls are interpreted.
+The only difference between the two is the omission of the `options` argument which, as it only contains a key/value relevant for parsing "TEXT" inputs, isn't needed for non-"TEXT" inputs.  `variant` specifies the desired algorithm to use and `inputFormat` influences how future `.update()` calls are interpreted.
 
 #### HMAC Usage
 The HMAC constructor is a superset of the "normal" constructor but with the addition of an extra `options` key/value called `hmacKey` whose value is of type `GenericInputType` as described earlier.  In code:
@@ -87,8 +87,8 @@ const hash = new jsSHA(
 ```
 Again, the only difference between the two forms is the omission of the `encoding` key in the `options` argument.  Also note that SHAKE128 and SHAKE256 do not support HMAC.
 
-#### CSHAKE Usage
-The CSHAKE constructor is similarly a superset of the "normal" constructor but with the addition of an extra `options` keys/values called `customization` and `funcName` whose value are of type `GenericInputType` as described earlier.  These represent the "customization" and "function-name" parameters described in the NIST CSHAKE specification.  In code:
+#### cSHAKE Usage
+The CSHAKE constructor is similarly a superset of the "normal" constructor but with the addition of extra `options` keys/values called `customization` and `funcName` whose values are of type `GenericInputType` as described earlier.  These represent the "customization" and "function-name" parameters described in the NIST cSHAKE specification.  In code:
 ```typescript
 // For future "TEXT" inputs:
 const hash = new jsSHA(
@@ -113,7 +113,7 @@ const hash = new jsSHA(
 Again, the only difference between the two forms is the omission of the `encoding` key in the `options` argument.  The `customization` and `funcName` keys are both optional, as specified by NIST.
 
 #### KMAC Usage
-The KMAC constructor is similarly a superset of the "normal" constructor but with the addition of an extra `options` keys/values called `customization` and `kmacKey` whose value are of type `GenericInputType` as described earlier.  These represent the "customization" and KMAC key parameters described in the NIST KMAC specification.  In code:
+The KMAC constructor is similarly a superset of the "normal" constructor but with the addition of an extra `options` keys/values called `customization` and `kmacKey` whose values are of type `GenericInputType` as described earlier.  These represent the "customization" and KMAC key parameters described in the NIST KMAC specification.  In code:
 ```typescript
 // For future "TEXT" inputs:
 const hash = new jsSHA(
@@ -146,7 +146,7 @@ Depending on the `inputFormat` value specified at instantiation, `.update()` exp
 * "ARRAYBUFFER" causes an `ArrayBuffer` to be returned.
 * "UINT8ARRAY" causes an `Uint8Array` to be returned.
 
-For variable-length hashes (SHAKE, CSHAKE, and KMAC), `options` *must* be in the form of `{outputLen: number}` where `outputLen` is the desired output length, in bits, and must be a multiple of 8.
+For variable-length hashes (SHAKE, cSHAKE, and KMAC), `options` *must* be in the form of `{outputLen: number}` where `outputLen` is the desired output length, in bits, and must be a multiple of 8.
 
 For "B64" output type, `options` *may* in the form of `{b64Pad: string}` where `b64Pad` is the extra padding associated with Base-64 encoding, defaulting to "=".
 
