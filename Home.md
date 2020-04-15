@@ -42,10 +42,10 @@ type GenericInputType =
     };
 ```
 In human speak:
-* For "TEXT" string-type inputs, you *must* specify `value` which is a string, you *must* specify a `format` with the literal string "TEXT", and you *may* specify `encoding` which must be one of the literal strings "UTF8", "UTF16LE", or "UTF16BE".  If `encoding` is omitted, it defaults to "UTF8".
-* For "B64", "HEX", and "BYTES" string-type inputs, you *must* specify both `value` which is a string and a `format` which must be one of the literal strings "B64", "HEX", or "BYTES".
-* For ArrayBuffer inputs, you *must* specify both `value` which is an `ArrayBuffer` and a `format` which must be the literal string "ARRAYBUFFER".
-* For Uint8Array inputs, you *must* specify both `value` which is an `Uint8Array` and a `format` which must be the literal string "UINT8ARRAY".
+* For "TEXT" string-type inputs, you *must* specify `value` which is a `string`, you *must* specify a `format` with the literal string "TEXT", and you *may* specify `encoding` which must be one of the literal strings "UTF8", "UTF16LE", or "UTF16BE".  If `encoding` is omitted, it defaults to "UTF8".
+* For "B64", "HEX", and "BYTES" string-type inputs, you *must* specify both `value` which is a `string` and a `format` which must be one of the literal strings "B64", "HEX", or "BYTES".
+* For `ArrayBuffer` inputs, you *must* specify both `value` which is an `ArrayBuffer` and a `format` which must be the literal string "ARRAYBUFFER".
+* For `Uint8Array` inputs, you *must* specify both `value` which is an `Uint8Array` and a `format` which must be the literal string "UINT8ARRAY".
 
 
 #### Normal Usage
@@ -141,13 +141,13 @@ Again, the only difference between the two forms is the omission of the `encodin
 Depending on the `inputFormat` value specified at instantiation, `.update()` expects its sole argument to be either a `string`, `ArrayBuffer`, or `Uint8Array`.  `.update()` may be called multiple times.
 
 ### `.getHash(arg, options?)`
-`.getHash()` expects the first argument to be one of the string literals "B64", "HEX", "BYTES", "ARRAYBUFFER", "UINT8ARRAY which affects the output type:
+`.getHash()` expects the first argument to be one of the string literals "B64", "HEX", "BYTES", "ARRAYBUFFER", "UINT8ARRAY" which affects the output type:
 * "B64", "HEX" and "BYTES" cause a `string` to be returned.
 * "ARRAYBUFFER" causes an `ArrayBuffer` to be returned.
 * "UINT8ARRAY" causes an `Uint8Array` to be returned.
 
 For variable-length hashes (SHAKE, cSHAKE, and KMAC), `options` *must* be in the form of `{outputLen: number}` where `outputLen` is the desired output length, in bits, and must be a multiple of 8.
 
-For "B64" output type, `options` *may* in the form of `{b64Pad: string}` where `b64Pad` is the extra padding associated with Base-64 encoding, defaulting to "=".
+For "B64" output type, `options` *may* in the form of `{b64Pad: string}` where `b64Pad` is the extra padding associated with Base-64 encoding, defaults to "=".
 
 For "HEX" output type, `options` *may* in the form of `{outputUpper: boolean}` where `outputUpper` causes the output to be capitalized if `true`, defaults to `false`.
